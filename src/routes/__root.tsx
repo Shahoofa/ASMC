@@ -3,6 +3,7 @@ import {
   Outlet,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   Link,
@@ -59,7 +60,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "https://asmc-bmq.ae/images/Logo.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" },
       { rel: "canonical", href: "https://asmc-bmq.ae" },
     ],
     scripts: [
@@ -83,11 +84,15 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
-        <Header />
-        <main className="flex-1 pb-24 lg:pb-0"><Outlet /></main>
+        <Header transparent={isHome} />
+        <main className={`flex-1 pb-28 lg:pb-0 ${isHome ? "" : "pt-16 md:pt-20"}`}>
+          <Outlet />
+        </main>
         <Footer />
         <MobileBookButton />
       </div>

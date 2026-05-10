@@ -40,7 +40,7 @@ export function Footer() {
             <li><Link to="/team">Team</Link></li>
             <li><Link to="/gallery">Gallery</Link></li>
             <li><Link to="/contact">Contact</Link></li>
-            <li><Link to="/appointment" className="text-gold font-semibold">Book Appointment</Link></li>
+            <li><Link to="/appointment" className="text-[#C9A84C] font-semibold">Book Appointment</Link></li>
           </ul>
         </div>
       </div>

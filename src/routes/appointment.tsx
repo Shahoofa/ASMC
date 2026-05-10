@@ -26,10 +26,13 @@ function AppointmentPage() {
 
   return (
     <>
-      <section className="bg-primary text-primary-foreground py-14">
-        <div className="container-x text-center">
-          <h1 className="text-4xl md:text-5xl font-bold">Book Your Appointment</h1>
-          <p className="mt-3 text-lg opacity-90">We'll confirm within 24 hours</p>
+      <section className="relative bg-hero text-white py-20 md:py-24 overflow-hidden">
+        <div className="blob w-[420px] h-[420px] -top-20 -left-20" style={{ background: "radial-gradient(circle, #00B5A3 0%, transparent 70%)", opacity: 0.18 }} />
+        <div className="blob w-[360px] h-[360px] top-1/3 -right-24" style={{ background: "radial-gradient(circle, #C9A84C 0%, transparent 70%)", opacity: 0.14 }} />
+        <div className="container-x text-center relative">
+          <span className="inline-block glass px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white">Booking</span>
+          <h1 className="mt-5 text-4xl md:text-6xl font-bold text-white text-hero">Book Your Appointment</h1>
+          <p className="mt-4 text-lg opacity-90">We'll confirm within 24 hours</p>
         </div>
       </section>
 
@@ -61,7 +64,7 @@ function AppointmentPage() {
             <label className="block text-sm font-semibold mb-1.5">Message (optional)</label>
             <textarea value={f.message} onChange={(e)=>setF({...f,message:e.target.value})} rows={3} className="w-full px-4 py-3 rounded-lg border border-border bg-background"/>
           </div>
-          <button type="submit" className="btn-gold w-full justify-center !py-4 text-lg">Submit Booking Request</button>
+          <button type="submit" className="btn-teal w-full justify-center !py-4 text-lg">Submit Booking Request</button>
           <p className="text-xs text-center text-muted-foreground">We'll confirm your appointment within 24 hours.</p>
         </form>
       </section>

@@ -71,7 +71,7 @@ function ContactPage() {
             <input required value={form.name} onChange={(e)=>setForm({...form,name:e.target.value})} placeholder="Your Name" className="w-full px-4 py-3 rounded-lg border border-border bg-background" />
             <input required value={form.phone} onChange={(e)=>setForm({...form,phone:e.target.value})} placeholder="Phone Number" type="tel" className="w-full px-4 py-3 rounded-lg border border-border bg-background" />
             <textarea required value={form.message} onChange={(e)=>setForm({...form,message:e.target.value})} placeholder="How can we help?" rows={5} className="w-full px-4 py-3 rounded-lg border border-border bg-background" />
-            <button type="submit" className="btn-gold w-full justify-center"><MessageCircle size={18}/> Send via WhatsApp</button>
+            <button type="submit" className="btn-teal w-full justify-center"><MessageCircle size={18}/> Send via WhatsApp</button>
           </div>
         </form>
       </section>

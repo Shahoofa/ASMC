@@ -56,10 +56,13 @@ function GalleryPage() {
   const cat = CATS[active];
   return (
     <>
-      <section className="bg-primary text-primary-foreground py-14">
-        <div className="container-x text-center">
-          <h1 className="text-4xl md:text-5xl font-bold">Our Dental Gallery</h1>
-          <p className="mt-3 text-lg opacity-90">Real results from patients in Al Ain</p>
+      <section className="relative bg-hero text-white py-20 md:py-24 overflow-hidden">
+        <div className="blob w-[420px] h-[420px] -top-20 -left-20" style={{ background: "radial-gradient(circle, #00B5A3 0%, transparent 70%)", opacity: 0.18 }} />
+        <div className="blob w-[360px] h-[360px] top-1/3 -right-24" style={{ background: "radial-gradient(circle, #C9A84C 0%, transparent 70%)", opacity: 0.14 }} />
+        <div className="container-x text-center relative">
+          <span className="inline-block glass px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white">Real Results</span>
+          <h1 className="mt-5 text-4xl md:text-6xl font-bold text-white text-hero">Our Dental Gallery</h1>
+          <p className="mt-4 text-lg opacity-90">Real results from patients in Al Ain</p>
         </div>
       </section>
 
@@ -69,7 +72,7 @@ function GalleryPage() {
             <button
               key={k}
               onClick={() => setActive(k)}
-              className={`px-5 py-2.5 rounded-full font-semibold text-sm transition ${active === k ? "bg-primary text-primary-foreground" : "bg-secondary text-primary hover:bg-secondary/80"}`}
+              className={`px-5 py-2.5 rounded-full font-semibold text-sm transition ${active === k ? "btn-teal !py-2.5" : "bg-white text-primary border border-border hover:border-[#00B5A3]"}`}
             >
               {CATS[k].label}
             </button>
