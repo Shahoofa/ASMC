@@ -60,7 +60,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "https://asmc-bmq.ae/images/Logo.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" },
       { rel: "canonical", href: "https://asmc-bmq.ae" },
     ],
     scripts: [
@@ -90,7 +90,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <Header transparent={isHome} />
-        <main className={`flex-1 pb-28 lg:pb-0 ${isHome ? "" : "pt-16 md:pt-20"}`}>
+        <main className={`flex-1 pb-20 lg:pb-0 ${isHome ? "" : "pt-[72px]"}`}>
           <Outlet />
         </main>
         <Footer />
