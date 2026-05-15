@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CLINIC, SERVICES, TEAM, TESTIMONIALS } from "@/lib/clinic";
-import { Award, Users, Smile, DoorOpen, MapPin, MessageCircle, Phone, ArrowRight, ShieldCheck } from "lucide-react";
+import { Award, Users, Smile, DoorOpen, MapPin, MessageCircle, Phone, ArrowRight, ChevronDown, Check, Star } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Counter } from "@/components/Counter";
-import { WaveDivider } from "@/components/WaveDivider";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,71 +24,77 @@ const STATS = [
   { icon: DoorOpen, value: 100, suffix: "%", label: "Walk-ins Welcome" },
 ];
 
+const TRUST = ["Walk-ins Welcome", "5 Specialist Doctors", "Same-Day Appointments"];
+
 function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative min-h-screen flex items-center text-white overflow-hidden bg-hero">
-        {/* Decorative blobs */}
-        <div className="blob w-[480px] h-[480px] -top-32 -left-24" style={{ background: "radial-gradient(circle, #00B5A3 0%, transparent 70%)", opacity: 0.18 }} />
-        <div className="blob w-[420px] h-[420px] top-1/3 -right-32" style={{ background: "radial-gradient(circle, #C9A84C 0%, transparent 70%)", opacity: 0.14 }} />
-        <div className="blob w-[360px] h-[360px] bottom-0 left-1/3" style={{ background: "radial-gradient(circle, #00B5A3 0%, transparent 70%)", opacity: 0.1 }} />
-
-        <div className="container-x py-24 md:py-32 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 glass px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white">
-              <ShieldCheck size={14} className="text-[#C9A84C]" /> 25 Years in Al Ain
-            </span>
-            <h1 className="mt-5 text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] text-white text-hero" style={{ fontFamily: "'Playfair Display', serif" }}>
-              A Premium Smile,<br />
-              <span className="text-[#C9A84C]">Crafted</span> in Al Ain.
-            </h1>
-            <p className="mt-6 text-lg md:text-xl opacity-90 max-w-xl leading-relaxed">
-              Specialist dentists, advanced technology, and 25 years of trusted care — all under one roof in Central Al Ain.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a href={CLINIC.whatsapp} target="_blank" rel="noopener" className="btn-teal">
-                <MessageCircle size={18} /> Book on WhatsApp
-              </a>
-              <a href={`tel:${CLINIC.telPrimary}`} className="btn-ghost">
-                <Phone size={18} /> Call Now
-              </a>
-            </div>
+      <section
+        className="relative flex items-center text-white overflow-hidden bg-hero"
+        style={{ minHeight: "100svh" }}
+      >
+        <div className="container-x relative z-10 py-28 md:py-32 text-center mx-auto max-w-4xl">
+          <span
+            className="font-display italic"
+            style={{ color: "#CCFBF1", fontSize: "clamp(1rem, 2vw, 1.25rem)", letterSpacing: "0.01em" }}
+          >
+            Al Ain's Premier Dental Clinic
+          </span>
+          <h1
+            className="mt-4 text-white"
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontWeight: 700,
+              fontSize: "clamp(3rem, 6vw, 5rem)",
+              lineHeight: 1.05,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            Exceptional Dental Care,<br /><em style={{ color: "#CCFBF1", fontStyle: "italic" }}>Crafted for You</em>
+          </h1>
+          <p
+            className="mt-6 mx-auto"
+            style={{
+              fontFamily: "Inter, sans-serif",
+              fontWeight: 300,
+              fontSize: 18,
+              color: "rgba(255,255,255,0.85)",
+              maxWidth: 620,
+              lineHeight: 1.7,
+            }}
+          >
+            Trusted by families in Al Ain for over 25 years. Book your appointment today.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3 justify-center">
+            <Link to="/appointment" className="btn-teal">Book Appointment</Link>
+            <Link to="/services" className="btn-outline-white">Our Services</Link>
           </div>
-
-          {/* Glass info card */}
-          <div className="lg:col-span-5 hidden lg:block">
-            <div className="glass-card p-7 text-white">
-              <h3 className="font-display text-2xl text-white">Visit Our Clinic</h3>
-              <div className="mt-5 space-y-4 text-sm">
-                <div className="flex gap-3"><MapPin size={18} className="text-[#C9A84C] shrink-0 mt-0.5" /><span className="opacity-90">{CLINIC.address.line}</span></div>
-                {CLINIC.phones.map((p) => (
-                  <div key={p} className="flex gap-3"><Phone size={18} className="text-[#C9A84C] shrink-0" /><a href={`tel:${p.replace(/\s/g, "")}`} className="hover:text-[#C9A84C]">{p}</a></div>
-                ))}
-              </div>
-              <div className="mt-6 pt-5 border-t border-white/15 text-xs opacity-80">
-                <strong className="text-white">Hours:</strong> Sat–Thu 9 AM–2 PM, 5–9 PM • Fri 3–9 PM
-              </div>
-            </div>
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 justify-center" style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", fontFamily: "Inter, sans-serif" }}>
+            {TRUST.map((t) => (
+              <span key={t} className="inline-flex items-center gap-2"><Check size={14} className="text-[#CCFBF1]" />{t}</span>
+            ))}
           </div>
         </div>
 
-        <WaveDivider color="#F8FAFD" className="absolute bottom-0 left-0" />
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 scroll-indicator" style={{ color: "rgba(255,255,255,0.7)" }}>
+          <ChevronDown size={28} />
+        </div>
       </section>
 
-      {/* TRUST / STATS BAR */}
-      <section className="bg-background py-16">
-        <div className="container-x grid grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* STATS */}
+      <section className="bg-soft" style={{ padding: "80px 0" }}>
+        <div className="container-x grid grid-cols-2 lg:grid-cols-4 gap-6">
           {STATS.map((s, i) => (
-            <Reveal key={s.label} delay={i * 100}>
-              <div className="card-lift p-6 md:p-7 text-center">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4" style={{ background: "linear-gradient(135deg, rgba(0,181,163,0.12), rgba(0,181,163,0.04))" }}>
-                  <s.icon size={28} className="text-[#00B5A3]" />
+            <Reveal key={s.label} delay={i * 80}>
+              <div className="card-lift text-center" style={{ padding: 28 }}>
+                <div className="icon-tile mx-auto mb-4">
+                  <s.icon size={24} />
                 </div>
-                <div className="font-display text-4xl md:text-5xl font-bold text-primary">
+                <div className="font-display" style={{ fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--navy)" }}>
                   <Counter to={s.value} suffix={s.suffix} />
                 </div>
-                <div className="mt-1.5 text-sm text-muted-foreground font-medium">{s.label}</div>
+                <div style={{ fontSize: 14, color: "var(--text-muted)", marginTop: 6 }}>{s.label}</div>
               </div>
             </Reveal>
           ))}
@@ -97,115 +102,125 @@ function HomePage() {
       </section>
 
       {/* WELCOME */}
-      <section className="container-x py-16 md:py-24">
+      <section className="container-x" style={{ padding: "96px 20px" }}>
         <Reveal>
-          <div className="max-w-3xl mx-auto text-center">
-            <span className="text-[#00B5A3] font-semibold text-sm uppercase tracking-widest">About ASMC</span>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-primary">Where Science Meets a Beautiful Smile</h2>
-            <p className="mt-5 text-muted-foreground text-lg leading-relaxed">
+          <div className="section-head max-w-3xl mx-auto">
+            <span className="eyebrow center">About ASMC</span>
+            <h2 className="mt-4">Where Science Meets a Beautiful Smile</h2>
+            <p className="sub">
               With 25 years of experience and the latest advances in dentistry, we deliver exceptional care to residents of Al Ain.
               When science, safety, and accuracy come together — the result is successful treatment and lasting smiles.
             </p>
-            <Link to="/about" className="btn-primary mt-8">Learn More <ArrowRight size={16} /></Link>
           </div>
         </Reveal>
+        <div className="text-center">
+          <Link to="/about" className="btn-outline">Learn More <ArrowRight size={16} /></Link>
+        </div>
       </section>
 
       {/* SERVICES */}
-      <section className="relative bg-white pt-20 pb-24">
+      <section className="bg-surface" style={{ padding: "96px 0" }}>
         <div className="container-x">
           <Reveal>
-            <div className="text-center mb-12">
-              <span className="text-[#00B5A3] font-semibold text-sm uppercase tracking-widest">What We Offer</span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-bold text-primary">Premium Dental Services in Al Ain</h2>
-              <p className="mt-4 text-muted-foreground">Complete dental care under one roof — from routine checkups to full smile makeovers.</p>
+            <div className="section-head">
+              <span className="eyebrow center">What We Offer</span>
+              <h2 className="mt-4">Premium Dental Services in Al Ain</h2>
+              <p className="sub">Complete dental care under one roof — from routine checkups to full smile makeovers.</p>
             </div>
           </Reveal>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SERVICES.slice(0, 6).map((s, i) => (
               <Reveal key={s.slug} delay={i * 80}>
-                <Link to="/services" className="card-tilt block">
-                  <div className="card-tilt-inner card-lift overflow-hidden h-full">
-                    <div className="aspect-[4/3] overflow-hidden bg-muted relative">
-                      <img src={s.img} alt={`${s.title} in Al Ain`} loading="lazy" className="w-full h-full object-cover transition duration-700 hover:scale-110" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-display font-bold text-primary text-lg md:text-xl">{s.title}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{s.desc}</p>
-                      <span className="text-[#00B5A3] text-sm font-semibold mt-3 inline-flex items-center gap-1">
-                        Learn More <ArrowRight size={14} />
-                      </span>
-                    </div>
+                <Link to="/services" className="card-lift block h-full overflow-hidden group">
+                  <div style={{ aspectRatio: "4 / 3", overflow: "hidden", background: "#f3f4f6" }}>
+                    <img src={s.img} alt={`${s.title} in Al Ain`} loading="lazy" className="w-full h-full object-cover transition duration-700 group-hover:scale-105" />
+                  </div>
+                  <div style={{ padding: 28 }}>
+                    <div className="icon-tile mb-4"><Smile size={22} /></div>
+                    <h3 style={{ fontSize: 22, fontWeight: 600, color: "var(--navy)", lineHeight: 1.2 }}>{s.title}</h3>
+                    <p style={{ marginTop: 10, fontSize: 15, color: "var(--text-mid)", lineHeight: 1.6, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{s.desc}</p>
+                    <span className="inline-flex items-center gap-1 mt-4" style={{ color: "#0D9488", fontSize: 14, fontWeight: 500 }}>
+                      Learn More <ArrowRight size={14} />
+                    </span>
                   </div>
                 </Link>
               </Reveal>
             ))}
           </div>
-          <div className="text-center mt-10">
+          <div className="text-center mt-12">
             <Link to="/services" className="btn-teal">View All Services <ArrowRight size={16} /></Link>
           </div>
         </div>
       </section>
 
       {/* TEAM */}
-      <section className="bg-background py-20">
+      <section className="bg-soft" style={{ padding: "96px 0" }}>
         <div className="container-x">
           <Reveal>
-            <div className="text-center mb-12">
-              <span className="text-[#00B5A3] font-semibold text-sm uppercase tracking-widest">Our Specialists</span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-bold text-primary">Meet Our Dentists</h2>
-              <p className="mt-4 text-muted-foreground">Highly qualified specialists serving Al Ain</p>
+            <div className="section-head">
+              <span className="eyebrow center">Our Specialists</span>
+              <h2 className="mt-4">Meet Our Dentists</h2>
+              <p className="sub">Highly qualified specialists serving Al Ain with care and precision.</p>
             </div>
           </Reveal>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-            {TEAM.map((d, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {TEAM.slice(0, 3).map((d, i) => (
               <Reveal key={d.name} delay={i * 80}>
                 <div className="card-lift overflow-hidden h-full">
-                  <div className="aspect-[4/5] overflow-hidden bg-muted relative">
-                    <img src={d.photo} alt={d.name} loading="lazy" className="w-full h-full object-cover" />
-                    <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white via-white/70 to-transparent" />
+                  <div style={{ aspectRatio: "4 / 3", overflow: "hidden", background: "#f3f4f6", borderRadius: "16px 16px 0 0" }}>
+                    <img src={d.photo} alt={`${d.name} dentist Al Ain`} loading="lazy" className="w-full h-full object-cover" />
                   </div>
-                  <div className="px-4 pb-4 -mt-2 relative text-center">
-                    <h3 className="font-display font-bold text-primary text-base">{d.name}</h3>
-                    <p className="text-xs text-[#00B5A3] mt-1 font-semibold">{d.specialty}</p>
+                  <div style={{ padding: 24 }}>
+                    <h3 style={{ fontSize: 22, fontWeight: 700, color: "var(--navy)", lineHeight: 1.2 }}>{d.name}</h3>
+                    <p className="mt-2" style={{ fontSize: 13, fontWeight: 500, color: "#0D9488", letterSpacing: "0.08em", textTransform: "uppercase" }}>{d.specialty}</p>
+                    <p style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 6 }}>License: {d.license}</p>
+                    <div style={{ height: 1, background: "var(--border-hex)", margin: "12px 0" }} />
+                    <Link to="/appointment" className="inline-flex items-center gap-1" style={{ color: "#0D9488", fontSize: 14, fontWeight: 500 }}>
+                      Book Appointment <ArrowRight size={14} />
+                    </Link>
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
-          <div className="text-center mt-10">
-            <Link to="/team" className="btn-primary">View Full Team <ArrowRight size={16} /></Link>
+          <div className="text-center mt-12">
+            <Link to="/team" className="btn-outline">View Full Team <ArrowRight size={16} /></Link>
           </div>
         </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="relative bg-hero text-white py-24 overflow-hidden">
-        <div className="blob w-[400px] h-[400px] -top-20 -left-20" style={{ background: "radial-gradient(circle, #00B5A3 0%, transparent 70%)", opacity: 0.15 }} />
-        <div className="blob w-[400px] h-[400px] -bottom-20 -right-20" style={{ background: "radial-gradient(circle, #C9A84C 0%, transparent 70%)", opacity: 0.12 }} />
-        <div className="container-x relative">
+      <section className="bg-surface" style={{ padding: "96px 0" }}>
+        <div className="container-x">
           <Reveal>
-            <div className="text-center">
-              <span className="text-[#C9A84C] font-semibold text-sm uppercase tracking-widest">Patient Stories</span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-bold text-white">What Our Patients Say</h2>
+            <div className="section-head">
+              <span className="eyebrow center">Patient Stories</span>
+              <h2 className="mt-4">What Our Patients Say</h2>
             </div>
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-6 mt-12 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {TESTIMONIALS.map((t, i) => (
-              <Reveal key={t.name} delay={i * 120}>
-                <figure className="grad-border p-8 relative overflow-hidden text-foreground h-full">
+              <Reveal key={t.name} delay={i * 100}>
+                <figure className="card-lift relative overflow-hidden h-full" style={{ padding: 32 }}>
                   <span
                     aria-hidden
-                    className="absolute -top-6 -left-2 text-[#00B5A3] font-display select-none pointer-events-none"
-                    style={{ fontSize: "180px", lineHeight: 1, opacity: 0.1 }}
+                    className="absolute font-display select-none pointer-events-none"
+                    style={{ top: -10, left: 12, fontSize: 96, lineHeight: 1, color: "#0D9488", opacity: 0.15 }}
                   >
                     "
                   </span>
-                  <blockquote className="relative text-lg leading-relaxed text-foreground italic">
+                  <div className="flex gap-1 mb-3 relative">
+                    {Array.from({ length: 5 }).map((_, k) => (
+                      <Star key={k} size={16} fill="#B8934A" stroke="#B8934A" />
+                    ))}
+                  </div>
+                  <blockquote className="relative italic" style={{ fontSize: 16, color: "var(--text-mid)", lineHeight: 1.7 }}>
                     "{t.text}"
                   </blockquote>
-                  <figcaption className="relative mt-5 font-semibold text-primary">— {t.name}</figcaption>
+                  <figcaption className="relative mt-5">
+                    <div style={{ fontSize: 14, fontWeight: 600, color: "var(--navy)" }}>{t.name}</div>
+                    <div style={{ fontSize: 13, color: "var(--text-muted)" }}>Verified Patient</div>
+                  </figcaption>
                 </figure>
               </Reveal>
             ))}
@@ -214,17 +229,22 @@ function HomePage() {
       </section>
 
       {/* MAP / CTA */}
-      <section className="container-x py-20">
+      <section className="container-x" style={{ padding: "96px 20px" }}>
         <Reveal>
-          <div className="text-center mb-10">
-            <span className="text-[#00B5A3] font-semibold text-sm uppercase tracking-widest">Visit Us</span>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-primary">Find Us in Al Ain</h2>
-            <p className="mt-3 text-muted-foreground">{CLINIC.address.line}</p>
+          <div className="section-head">
+            <span className="eyebrow center">Visit Us</span>
+            <h2 className="mt-4">Find Us in Al Ain</h2>
+            <p className="sub">{CLINIC.address.line}</p>
           </div>
         </Reveal>
         <Reveal>
-          <div className="rounded-2xl overflow-hidden card-lift">
+          <div className="card-lift overflow-hidden">
             <iframe src={CLINIC.mapsEmbed} width="100%" height="420" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="ASMC Al Ain location" style={{ border: 0, display: "block" }} />
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3 justify-center">
+            <a href={`tel:${CLINIC.telPrimary}`} className="btn-teal"><Phone size={18} /> Call Now</a>
+            <a href={CLINIC.whatsapp} target="_blank" rel="noopener" className="btn-outline"><MessageCircle size={18} /> WhatsApp</a>
+            <a href={`https://maps.google.com/?q=${encodeURIComponent(CLINIC.address.line)}`} target="_blank" rel="noopener" className="btn-outline"><MapPin size={18} /> Get Directions</a>
           </div>
         </Reveal>
       </section>
