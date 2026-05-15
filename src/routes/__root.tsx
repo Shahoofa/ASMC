@@ -90,7 +90,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <Header transparent={isHome} />
-        <main className={`flex-1 pb-28 lg:pb-0 ${isHome ? "" : "pt-16 md:pt-20"}`}>
+        <main className={`flex-1 pb-20 lg:pb-0 ${isHome ? "" : "pt-[72px]"}`}>
           <Outlet />
         </main>
         <Footer />
