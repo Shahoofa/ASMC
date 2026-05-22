@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "team": "Team",
+    "gallery": "Gallery",
+    "contact": "Contact"
+  },
+  "hero": {
+    "subtitle": "✨ Al Ain's Premier Dental Clinic",
+    "title": "Exceptional Dental Care, Crafted for You",
+    "description": "Trusted by families in Al Ain for over 25 years. Experience modern dentistry with a personal touch.",
+    "bookBtn": "Book Appointment",
+    "servicesBtn": "Our Services",
+    "trust1": "Walk-ins Welcome",
+    "trust2": "6 Specialist Doctors",
+    "trust3": "Same-Day Appointments"
+  },
+  "stats": {
+    "experience": "Years Experience",
+    "doctors": "Specialist Doctors",
+    "patients": "Happy Patients",
+    "walkIns": "Walk-ins Welcome"
+  },
+  "welcome": {
+    "label": "About ASMC",
+    "title": "Where Science Meets a Beautiful Smile",
+    "description": "With 25 years of experience and the latest advances in dentistry, we deliver exceptional care to residents of Al Ain. When science, safety, and accuracy come together — the result is successful treatment and lasting smiles.",
+    "learnMore": "Learn More"
+  },
+  "services": {
+    "label": "What We Offer",
+    "title": "Premium Dental Services in Al Ain",
+    "description": "Complete dental care under one roof — from routine checkups to full smile makeovers.",
+    "learnMore": "Learn More",
+    "viewAll": "View All Services"
+  },
+  "team": {
+    "label": "Our Specialists",
+    "title": "Meet Our Dentists",
+    "description": "Highly qualified specialists serving Al Ain with care and precision.",
+    "bookAppointment": "Book Appointment",
+    "viewFull": "View Full Team"
+  },
+  "testimonials": {
+    "label": "Patient Stories",
+    "title": "What Our Patients Say",
+    "verified": "Verified Patient"
+  },
+  "contact": {
+    "label": "Visit Us",
+    "title": "Find Us in Al Ain",
+    "callNow": "Call Now",
+    "whatsapp": "WhatsApp",
+    "getDirections": "Get Directions"
+  },
+  "common": {
+    "language": "Language"
+  }
+}

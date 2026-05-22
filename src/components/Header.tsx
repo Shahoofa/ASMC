@@ -44,17 +44,6 @@ export function Header({ transparent = false }: Props) {
               alt="ASMC dental clinic Al Ain logo"
               className={`h-10 md:h-11 w-auto transition ${overHero ? "brightness-0 invert" : ""}`}
             />
-            <span
-              className="hidden sm:block font-display leading-tight"
-              style={{
-                fontWeight: 600,
-                fontSize: "14px",
-                color: overHero ? "#fff" : "var(--navy)",
-                letterSpacing: "0.01em",
-              }}
-            >
-              Al Ain Specialized<br />Medical Center
-            </span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
@@ -70,7 +59,7 @@ export function Header({ transparent = false }: Props) {
                 {n.label}
               </Link>
             ))}
-            <Link to="/appointment" className="btn-teal" style={{ padding: "11px 26px", fontSize: 13 }}>Book Appointment</Link>
+            {!overHero && <Link to="/appointment" className="btn-teal" style={{ padding: "11px 26px", fontSize: 13 }}>Book Appointment</Link>}
           </nav>
 
           <button

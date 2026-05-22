@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À Propos",
+    "services": "Services",
+    "team": "Équipe",
+    "gallery": "Galerie",
+    "contact": "Contact"
+  },
+  "hero": {
+    "subtitle": "✨ Clinique Dentaire Première d'Al Ain",
+    "title": "Soins Dentaires Exceptionnels, Conçus pour Vous",
+    "description": "De confiance pour les familles d'Al Ain depuis plus de 25 ans. Découvrez l'art dentaire moderne avec une touche personnelle.",
+    "bookBtn": "Prendre un Rendez-vous",
+    "servicesBtn": "Nos Services",
+    "trust1": "Bienvenue aux Nouveaux Clients",
+    "trust2": "6 Dentistes Spécialistes",
+    "trust3": "Rendez-vous le Jour Même"
+  },
+  "stats": {
+    "experience": "Ans d'Expérience",
+    "doctors": "Dentistes Spécialistes",
+    "patients": "Patients Satisfaits",
+    "walkIns": "Bienvenue aux Nouveaux Clients"
+  },
+  "welcome": {
+    "label": "À Propos d'ASMC",
+    "title": "Où la Science Rencontre un Beau Sourire",
+    "description": "Avec 25 ans d'expérience et les dernières avancées en dentisterie, nous offrons des soins exceptionnels aux résidents d'Al Ain. Quand la science, la sécurité et la précision se réunissent - le résultat est un traitement réussi et des sourires durables.",
+    "learnMore": "En Savoir Plus"
+  },
+  "services": {
+    "label": "Ce Que Nous Proposons",
+    "title": "Services Dentaires Premium à Al Ain",
+    "description": "Des soins dentaires complets sous un même toit - des examens réguliers à la transformation complète de votre sourire.",
+    "learnMore": "En Savoir Plus",
+    "viewAll": "Voir Tous les Services"
+  },
+  "team": {
+    "label": "Nos Spécialistes",
+    "title": "Rencontrez Nos Dentistes",
+    "description": "Des spécialistes hautement qualifiés au service d'Al Ain avec soin et précision.",
+    "bookAppointment": "Prendre un Rendez-vous",
+    "viewFull": "Voir l'Équipe Complète"
+  },
+  "testimonials": {
+    "label": "Histoires de Patients",
+    "title": "Ce Que Disent Nos Patients",
+    "verified": "Patient Vérifié"
+  },
+  "contact": {
+    "label": "Nous Rendre Visite",
+    "title": "Nous Trouver à Al Ain",
+    "callNow": "Appeler Maintenant",
+    "whatsapp": "WhatsApp",
+    "getDirections": "Obtenir les Directions"
+  },
+  "common": {
+    "language": "Langue"
+  }
+}

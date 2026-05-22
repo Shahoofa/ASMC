@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CLINIC } from "@/lib/clinic";
-import { MessageCircle } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -18,19 +18,16 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <>
-      <section className="relative bg-hero text-white py-20 md:py-24 overflow-hidden">
-        <div className="blob w-[420px] h-[420px] -top-20 -left-20" style={{ background: "radial-gradient(circle, #00B5A3 0%, transparent 70%)", opacity: 0.18 }} />
-        <div className="blob w-[360px] h-[360px] top-1/3 -right-24" style={{ background: "radial-gradient(circle, #C9A84C 0%, transparent 70%)", opacity: 0.14 }} />
-        <div className="container-x text-center relative">
-          <span className="inline-block glass px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white">About Us</span>
-          <h1 className="mt-5 text-4xl md:text-6xl font-bold text-white text-hero">About Al Ain Specialized Medical Center</h1>
-          <p className="mt-4 text-lg opacity-90">{CLINIC.tagline}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="About Us"
+        title="About Al Ain Specialized Medical Center"
+        subtitle={CLINIC.tagline}
+        highlights={["25+ Years of Trust", "Advanced Dental Science", "Human-Centered Care"]}
+      />
 
       <section className="container-x py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
         <div className="card-lift overflow-hidden rounded-2xl">
-          <img src="https://asmc-bmq.ae/images/team/BASHAR-ALQASSAB.jpg" alt="Dr. Bashar Al Qassab, dentist in Al Ain" className="w-full object-cover aspect-[4/5]" />
+          <img src="https://asmc-bmq.ae/images/team/BASHAR-ALQASSAB.jpg" alt="Dr. Bashar Al Qassab, dentist in Al Ain" className="w-full object-cover aspect-[4/5] motion-image" />
         </div>
         <div>
           <span className="text-[#00B5A3] font-semibold text-sm uppercase tracking-widest">Our Story</span>
@@ -41,7 +38,7 @@ function AboutPage() {
           <p className="mt-4 text-muted-foreground leading-relaxed">
             Our goal is to build long-term relationships with our patients and educate the community on how to keep their mouths and teeth healthy for life. We choose the best dentists in the field, educated at the world's finest universities, and equip them with the latest technologies and best dental materials available globally — all gathered in one place: your clinic, ASMC.
           </p>
-          <a href={CLINIC.whatsapp} target="_blank" rel="noopener" className="btn-teal mt-7"><MessageCircle size={18}/> Book Appointment</a>
+          <Link to="/appointment" className="btn-teal mt-7">Book Appointment</Link>
         </div>
       </section>
     </>

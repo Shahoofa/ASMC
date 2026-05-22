@@ -1,5 +1,5 @@
 import { CLINIC } from "@/lib/clinic";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone } from "lucide-react";
 
 export function MobileBookButton() {
   return (
@@ -15,19 +15,9 @@ export function MobileBookButton() {
       <a
         href={`tel:${CLINIC.telPrimary}`}
         className="flex-1 flex items-center justify-center gap-2 text-white"
-        style={{ fontFamily: "Inter, sans-serif", fontWeight: 600, fontSize: 13, letterSpacing: "0.05em" }}
+        style={{ fontFamily: "var(--font-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.05em" }}
       >
         <Phone size={18} /> CALL NOW
-      </a>
-      <div style={{ width: 1, background: "rgba(255,255,255,0.1)" }} />
-      <a
-        href={CLINIC.whatsapp}
-        target="_blank"
-        rel="noopener"
-        className="flex-1 flex items-center justify-center gap-2 text-white"
-        style={{ fontFamily: "Inter, sans-serif", fontWeight: 600, fontSize: 13, letterSpacing: "0.05em" }}
-      >
-        <MessageCircle size={18} /> WHATSAPP
       </a>
     </div>
   );

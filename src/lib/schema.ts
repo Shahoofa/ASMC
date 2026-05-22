@@ -20,7 +20,6 @@ export const localBusinessJsonLd = {
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"], opens: "09:00", closes: "14:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"], opens: "17:00", closes: "21:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "15:00", closes: "21:00" },
   ],
   areaServed: "Al Ain, Abu Dhabi, UAE",
 };

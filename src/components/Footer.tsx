@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { CLINIC } from "@/lib/clinic";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
-const headStyle = { fontFamily: "Inter, sans-serif", fontWeight: 600, fontSize: 13, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "#fff" };
-const linkStyle = { fontFamily: "Inter, sans-serif", fontSize: 14, color: "rgba(255,255,255,0.65)" };
+const headStyle = { fontFamily: "var(--font-sans)", fontWeight: 700, fontSize: 13, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "#fff" };
+const linkStyle = { fontFamily: "var(--font-sans)", fontSize: 14, color: "rgba(255,255,255,0.65)" };
 
 export function Footer() {
   return (
@@ -50,7 +50,7 @@ export function Footer() {
       </div>
 
       <div style={{ background: "#081B36" }}>
-        <div className="container-x py-5 flex flex-col md:flex-row gap-3 justify-between" style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", fontFamily: "Inter, sans-serif" }}>
+        <div className="container-x py-5 flex flex-col md:flex-row gap-3 justify-between" style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-sans)" }}>
           <div>MOH License: {CLINIC.licenses.moh} • DOH Approval: {CLINIC.licenses.doh} • Approved by: {CLINIC.licenses.approved}</div>
           <div>© 2025 Al Ain Specialized Medical Center. All Rights Reserved.</div>
         </div>
